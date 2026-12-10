@@ -50,3 +50,13 @@ jobs:
           composer config repositories.hres path "$GITHUB_WORKSPACE"
           composer require --no-interaction hres/background-removal:@dev
           php -r 'require "vendor/autoload.php"; new Hres\Client("x"); new Hres\RemoveBg("x"); echo "autoload ok\n";'
+      - name: Install the way the README says (from GitHub)
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+        run: |
+          set -e
+          mkdir "$RUNNER_TEMP/vcs" && cd "$RUNNER_TEMP/vcs"
+          composer init --no-interaction --quiet --name=test/vcs
+          composer config repositories.hres vcs https://github.com/hresyurii/background-removal-api
+          composer require --no-interaction hres/background-removal
+          composer show hres/background-removal | head -4
