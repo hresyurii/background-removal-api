@@ -39,7 +39,7 @@ What is different (check before you switch):
 ## Python
 
 ```bash
-pip install "git+https://github.com/hresyurii/background-removal-api.git#subdirectory=python"
+pip install hres
 ```
 
 ```python

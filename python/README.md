@@ -4,7 +4,7 @@ Background removal, white-background product photos and AI scenes with the [HRES
 **Compatible with the remove.bg API** (HRES is not affiliated with remove.bg).
 
 ```bash
-pip install "git+https://github.com/hresyurii/background-removal-api.git#subdirectory=python"
+pip install hres
 ```
 
 API key (50 free test photos with the first key): <https://api.hresyurii.com/keys?src=dev-pypi&n=1>.
