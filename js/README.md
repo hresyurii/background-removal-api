@@ -1,11 +1,11 @@
-# hres — HRES API client for Node.js
+# hres-background-removal — HRES API client for Node.js
 
 Background removal, white-background product photos and AI scenes with the [HRES API](https://api.hresyurii.com).
 **Compatible with the remove.bg API** (HRES is not affiliated with remove.bg). No dependencies, Node 18.3+,
 ESM and CommonJS, TypeScript types.
 
 ```bash
-npm install hres@github:hresyurii/background-removal-api
+npm install hres-background-removal
 ```
 
 API key (50 free test photos with the first key): <https://api.hresyurii.com/keys?src=dev-npm&n=1>.
@@ -14,7 +14,7 @@ API key (50 free test photos with the first key): <https://api.hresyurii.com/key
 ## Use
 
 ```js
-import {Client, HresError} from 'hres';
+import {Client, HresError} from 'hres-background-removal';
 
 const client = new Client({apiKey: process.env.HRES_API_KEY});
 
@@ -34,7 +34,7 @@ Errors are `HresError` (`status`, `code`, `title`, `detail`) and are never charg
 Change one line and the key:
 
 ```js
-import {removeBackgroundFromImageFile} from 'hres'; // was: from 'remove.bg'
+import {removeBackgroundFromImageFile} from 'hres-background-removal'; // was: from 'remove.bg'
 
 const result = await removeBackgroundFromImageFile({path: 'photo.jpg', apiKey: process.env.HRES_API_KEY,
   size: 'auto', outputFile: 'no-bg.png'});
@@ -48,9 +48,9 @@ console.log(result.creditsCharged, result.base64img.length);
 
 ```bash
 export HRES_API_KEY=hres_...
-npx hres photo.jpg                 # photo-no-bg.png
-npx hres white *.jpg --output-directory out
-npx hres account
+npx -y hres-background-removal photo.jpg                 # photo-no-bg.png
+npx -y hres-background-removal white *.jpg --output-directory out
+npx -y hres-background-removal account
 ```
 
 MIT licence. Source, other languages and the MCP server: <https://github.com/hresyurii/background-removal-api>

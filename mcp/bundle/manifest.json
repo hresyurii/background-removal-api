@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "hres-product-photos",
   "display_name": "HRES Product Photos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Remove backgrounds, put products on pure white and place them in AI scenes with the HRES API.",
   "long_description": "Five tools for product photos: remove_background, white_background (1 credit each), scene (8 credits), list_scenes and account. Results are saved as files on your computer. 1 credit = $0.01; a new API key comes with 50 free test photos for background removal and white background. Compatible with the remove.bg API.",
   "author": {"name": "HRES", "email": "support@hresyurii.com", "url": "https://hresyurii.com"},

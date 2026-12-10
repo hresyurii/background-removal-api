@@ -22,13 +22,13 @@ a small hresyurii.com mark): <https://api.hresyurii.com/keys?src=dev-mcp&n=1>. 1
 **Claude Code:**
 
 ```bash
-claude mcp add hres -e HRES_API_KEY=hres_... -- npx -y --package=github:hresyurii/background-removal-api hres-mcp
+claude mcp add hres -e HRES_API_KEY=hres_... -- npx -y hres-mcp
 ```
 
 **Cursor, Cline, Windsurf and others** (`mcp.json`):
 
 ```json
-{"mcpServers": {"hres": {"command": "npx", "args": ["-y", "--package=github:hresyurii/background-removal-api", "hres-mcp"],
+{"mcpServers": {"hres": {"command": "npx", "args": ["-y", "hres-mcp"],
   "env": {"HRES_API_KEY": "hres_..."}}}}
 ```
 

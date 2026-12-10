@@ -1,7 +1,7 @@
 // Remove the background of every photo of a folder. Usage: HRES_API_KEY=... node batch_remove.mjs in_dir out_dir
 import {existsSync, mkdirSync, readdirSync} from 'node:fs';
 import {join, parse} from 'node:path';
-import {Client} from 'hres';
+import {Client} from 'hres-background-removal';
 
 const [source, target] = process.argv.slice(2);
 mkdirSync(target, {recursive: true});

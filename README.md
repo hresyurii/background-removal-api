@@ -26,7 +26,7 @@ Popular client libraries: change the import and the key. Method names and option
 | You use | Change to |
 |---|---|
 | Python [`removebg`](https://pypi.org/project/removebg/) | `from hres import RemoveBg` |
-| npm [`remove.bg`](https://www.npmjs.com/package/remove.bg) | `from 'hres'` (`removeBackgroundFromImageFile`, `…Url`, `…Base64`) |
+| npm [`remove.bg`](https://www.npmjs.com/package/remove.bg) | `from 'hres-background-removal'` (`removeBackgroundFromImageFile`, `…Url`, `…Base64`) |
 | PHP [`mtownsend/remove-bg`](https://packagist.org/packages/mtownsend/remove-bg) | `use Hres\RemoveBg;` |
 
 What is different (check before you switch):
@@ -56,11 +56,11 @@ More: [python/README.md](python/README.md)
 ## JavaScript / TypeScript (Node 18.3+)
 
 ```bash
-npm install hres@github:hresyurii/background-removal-api
+npm install hres-background-removal
 ```
 
 ```js
-import {Client} from 'hres';
+import {Client} from 'hres-background-removal';
 
 const client = new Client({apiKey: process.env.HRES_API_KEY});
 await (await client.removeBackground('photo.jpg')).save('no-bg.png');
@@ -72,7 +72,6 @@ More: [js/README.md](js/README.md)
 ## PHP (7.4+, no dependencies)
 
 ```bash
-composer config repositories.hres vcs https://github.com/hresyurii/background-removal-api
 composer require hres/background-removal
 ```
 
@@ -98,10 +97,10 @@ Or keep that package and set `$removebg->endpoint = 'https://api.hresyurii.com/v
 
 ```bash
 export HRES_API_KEY=hres_...
-npx -y --package=github:hresyurii/background-removal-api hres photo.jpg          # photo-no-bg.png
-npx -y --package=github:hresyurii/background-removal-api hres white *.jpg        # <name>-white.jpg
-npx -y --package=github:hresyurii/background-removal-api hres scene photo.jpg    # photo-scene.png, 8 credits
-npx -y --package=github:hresyurii/background-removal-api hres account
+npx -y hres-background-removal photo.jpg          # photo-no-bg.png
+npx -y hres-background-removal white *.jpg        # <name>-white.jpg
+npx -y hres-background-removal scene photo.jpg    # photo-scene.png, 8 credits
+npx -y hres-background-removal account
 ```
 
 The Python package installs the same `hres` command. The flags follow the remove.bg CLI
@@ -116,13 +115,13 @@ Tools: `remove_background`, `white_background`, `scene`, `list_scenes`, `account
 * **Claude Code:**
 
 ```bash
-claude mcp add hres -e HRES_API_KEY=hres_... -- npx -y --package=github:hresyurii/background-removal-api hres-mcp
+claude mcp add hres -e HRES_API_KEY=hres_... -- npx -y hres-mcp
 ```
 
 * **Cursor and other clients** (`mcp.json`):
 
 ```json
-{"mcpServers": {"hres": {"command": "npx", "args": ["-y", "--package=github:hresyurii/background-removal-api", "hres-mcp"],
+{"mcpServers": {"hres": {"command": "npx", "args": ["-y", "hres-mcp"],
   "env": {"HRES_API_KEY": "hres_..."}}}}
 ```
 

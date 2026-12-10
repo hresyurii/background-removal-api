@@ -1,6 +1,6 @@
 'use strict';
 // Drop-in replacement for the `remove.bg` npm package, pointed at the HRES API. Change one line and your key:
-//   import { removeBackgroundFromImageFile } from 'remove.bg'  ->  from 'hres'
+//   import { removeBackgroundFromImageFile } from 'remove.bg'  ->  from 'hres-background-removal'
 // Same function names, options, result fields and rejection (an array of {title, detail}).
 
 const fsp = require('node:fs/promises');

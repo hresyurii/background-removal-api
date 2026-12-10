@@ -1,5 +1,5 @@
 {
-  "name": "hres",
+  "name": "hres-background-removal",
   "version": "1.0.0",
   "description": "HRES API client and CLI: background removal, white-background product photos and AI scenes. Compatible with the remove.bg API.",
   "keywords": ["background removal", "remove background", "background remover api", "white background", "product photos", "ecommerce", "image processing", "cli"],
