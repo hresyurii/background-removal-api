@@ -3,6 +3,7 @@
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 out="${1:-$root/dist/hres-mcp.mcpb}"
+case "$out" in /*) ;; *) out="$PWD/$out" ;; esac # zip runs inside the staging folder
 stage=$(mktemp -d)
 mkdir -p "$stage/server" "$(dirname "$out")"
 cp "$root/mcp/bundle/manifest.json" "$root/LICENSE" "$stage/"
