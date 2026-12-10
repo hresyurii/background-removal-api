@@ -37,3 +37,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: php php/tests/run.php
+  composer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: composer validate
+      - name: Install as a dependency
+        run: |
+          set -e
+          mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
+          composer init --no-interaction --quiet --name=test/consumer
+          composer config repositories.hres path "$GITHUB_WORKSPACE"
+          composer require --no-interaction hres/background-removal:@dev
+          php -r 'require "vendor/autoload.php"; new Hres\Client("x"); new Hres\RemoveBg("x"); echo "autoload ok\n";'
