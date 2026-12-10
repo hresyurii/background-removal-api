@@ -1,0 +1,19 @@
+name: Publish to PyPI
+# Run by hand. Needs a PyPI "trusted publisher": project hres, this repository, workflow pypi.yml, environment pypi.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install build && python -m build python --outdir dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

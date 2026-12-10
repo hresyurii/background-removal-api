@@ -1,0 +1,21 @@
+{
+  "name": "hres",
+  "version": "1.0.0",
+  "description": "HRES API client and CLI: background removal, white-background product photos and AI scenes. Compatible with the remove.bg API.",
+  "keywords": ["background removal", "remove background", "background remover api", "white background", "product photos", "ecommerce", "image processing", "cli"],
+  "homepage": "https://api.hresyurii.com",
+  "bugs": {"url": "https://github.com/hresyurii/background-removal-api/issues"},
+  "repository": {"type": "git", "url": "git+https://github.com/hresyurii/background-removal-api.git", "directory": "js"},
+  "license": "MIT",
+  "author": "HRES <support@hresyurii.com> (https://hresyurii.com)",
+  "main": "src/index.cjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {"types": "./index.d.ts", "import": "./src/index.mjs", "require": "./src/index.cjs"},
+    "./package.json": "./package.json"
+  },
+  "bin": {"hres": "bin/hres.cjs"},
+  "engines": {"node": ">=18.3"},
+  "files": ["src", "bin", "index.d.ts", "README.md", "LICENSE"],
+  "scripts": {"test": "node --test"}
+}

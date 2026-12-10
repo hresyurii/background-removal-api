@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "hres-product-photos",
+  "display_name": "HRES Product Photos",
+  "version": "1.0.0",
+  "description": "Remove backgrounds, put products on pure white and place them in AI scenes with the HRES API.",
+  "long_description": "Five tools for product photos: remove_background, white_background (1 credit each), scene (8 credits), list_scenes and account. Results are saved as files on your computer. 1 credit = $0.01; a new API key comes with 50 free test photos for background removal and white background. Compatible with the remove.bg API.",
+  "author": {"name": "HRES", "email": "support@hresyurii.com", "url": "https://hresyurii.com"},
+  "repository": {"type": "git", "url": "https://github.com/hresyurii/background-removal-api.git"},
+  "homepage": "https://api.hresyurii.com",
+  "documentation": "https://github.com/hresyurii/background-removal-api/tree/main/mcp",
+  "support": "https://github.com/hresyurii/background-removal-api/issues",
+  "license": "MIT",
+  "keywords": ["background removal", "product photos", "ecommerce", "images"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/server.cjs"],
+      "env": {"HRES_API_KEY": "${user_config.api_key}", "HRES_OUTPUT_DIR": "${user_config.output_dir}"}
+    }
+  },
+  "tools": [
+    {"name": "remove_background", "description": "Remove the background of a photo"},
+    {"name": "white_background", "description": "Put the product on pure white"},
+    {"name": "scene", "description": "Place the product in an AI scene"},
+    {"name": "list_scenes", "description": "List ready-made scenes"},
+    {"name": "account", "description": "Credits left on the API key"}
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "HRES API key",
+      "description": "Get one at https://api.hresyurii.com/keys (50 free test photos)",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Folder for results from image URLs",
+      "description": "Results of local files are saved next to the input file",
+      "required": false
+    }
+  },
+  "compatibility": {"platforms": ["darwin", "win32", "linux"], "runtimes": {"node": ">=18.3.0"}}
+}

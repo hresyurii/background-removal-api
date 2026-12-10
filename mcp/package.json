@@ -1,0 +1,16 @@
+{
+  "name": "hres-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.hresyurii/background-removal",
+  "description": "MCP server for the HRES API: remove backgrounds, white-background product photos and AI product scenes.",
+  "keywords": ["mcp", "model context protocol", "mcp server", "background removal", "remove background", "product photos", "ecommerce"],
+  "homepage": "https://api.hresyurii.com",
+  "bugs": {"url": "https://github.com/hresyurii/background-removal-api/issues"},
+  "repository": {"type": "git", "url": "git+https://github.com/hresyurii/background-removal-api.git", "directory": "mcp"},
+  "license": "MIT",
+  "author": "HRES <support@hresyurii.com> (https://hresyurii.com)",
+  "bin": {"hres-mcp": "src/server.cjs"},
+  "engines": {"node": ">=18.3"},
+  "files": ["src", "README.md", "LICENSE"],
+  "scripts": {"test": "node --test"}
+}

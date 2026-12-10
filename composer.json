@@ -1,0 +1,19 @@
+{
+    "name": "hres/background-removal",
+    "description": "HRES API client for PHP: background removal, white-background product photos and AI scenes. Compatible with the remove.bg API.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["background removal", "remove background", "background remover api", "white background", "product photos", "ecommerce", "image processing"],
+    "homepage": "https://api.hresyurii.com",
+    "authors": [{"name": "HRES", "email": "support@hresyurii.com", "homepage": "https://hresyurii.com"}],
+    "support": {
+        "email": "support@hresyurii.com",
+        "issues": "https://github.com/hresyurii/background-removal-api/issues",
+        "source": "https://github.com/hresyurii/background-removal-api",
+        "docs": "https://api.hresyurii.com/v2/docs"
+    },
+    "require": {"php": ">=7.4", "ext-curl": "*", "ext-json": "*"},
+    "autoload": {"psr-4": {"Hres\\": "php/src/"}},
+    "autoload-dev": {"psr-4": {"Hres\\Tests\\": "php/tests/"}},
+    "scripts": {"test": "php php/tests/run.php"}
+}

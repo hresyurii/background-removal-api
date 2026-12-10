@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hres"
+dynamic = ["version"]
+description = "HRES API client: background removal, white-background product photos and AI scenes. Compatible with the remove.bg API."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "HRES", email = "support@hresyurii.com" }]
+keywords = ["background removal", "remove background", "background remover api", "white background", "product photos", "ecommerce", "image processing", "cli"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+dependencies = ["requests>=2.25"]
+
+[project.urls]
+Homepage = "https://api.hresyurii.com"
+Documentation = "https://api.hresyurii.com/v2/docs"
+"Get an API key" = "https://api.hresyurii.com/keys?src=dev-pypi&n=1"
+Source = "https://github.com/hresyurii/background-removal-api"
+Issues = "https://github.com/hresyurii/background-removal-api/issues"
+
+[project.scripts]
+hres = "hres.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "hres._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hres = ["py.typed"]

@@ -1,0 +1,39 @@
+{
+  "name": "hres-background-removal-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HRES API for Node.js: library, hres CLI and hres-mcp MCP server. Compatible with the remove.bg API.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hresyurii/background-removal-api.git"
+  },
+  "bin": {
+    "hres": "js/bin/hres.cjs",
+    "hres-mcp": "mcp/src/server.cjs"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "files": [
+    "js/bin",
+    "js/src",
+    "js/index.d.ts",
+    "mcp/src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "cd js && node --test && cd ../mcp && node --test"
+  },
+  "main": "js/src/index.cjs",
+  "types": "js/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./js/index.d.ts",
+      "import": "./js/src/index.mjs",
+      "require": "./js/src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  }
+}
