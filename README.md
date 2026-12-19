@@ -14,6 +14,8 @@ for it works with HRES after changing the address and the key. HRES is not affil
 
 ## Migrate from remove.bg
 
+Which APIs accept the remove.bg request, what fields and limits each supports, and what 1,000–100,000 images cost: [remove.bg-compatible APIs compared (December 2026)](docs/remove-bg-compatible-apis-2026.md).
+
 Plain HTTP: change the address and the key, keep everything else.
 
 ```diff
