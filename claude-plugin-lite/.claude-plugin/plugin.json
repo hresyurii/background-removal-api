@@ -1,0 +1,15 @@
+{
+  "name": "hres-product-photos",
+  "version": "1.0.0",
+  "description": "Remove photo backgrounds, put products on pure white, make Amazon main images and place products in scenes with the HRES API. Works on local files and image URLs; results are saved next to your photos.",
+  "author": {
+    "name": "HRES",
+    "email": "support@hresyurii.com",
+    "url": "https://hresyurii.com/en/?utm_source=dir-claude-plugin"
+  },
+  "homepage": "https://api.hresyurii.com/docs",
+  "repository": "https://github.com/hresyurii/background-removal-api",
+  "license": "MIT",
+  "keywords": ["background removal", "remove background", "white background", "product photos", "ecommerce", "amazon main image"],
+  "privacyPolicyUrl": "https://hresyurii.com/en/privacy-policy/?utm_source=dir-claude-plugin"
+}
