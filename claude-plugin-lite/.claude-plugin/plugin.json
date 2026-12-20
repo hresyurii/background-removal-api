@@ -1,8 +1,8 @@
 {
   "name": "hres-product-photos",
   "displayName": "HRES Product Photos",
-  "version": "1.0.0",
-  "description": "Remove photo backgrounds, put products on pure white, make Amazon main images and place products in scenes with the HRES API. Works on local files and image URLs; results are saved next to your photos.",
+  "version": "1.0.1",
+  "description": "Remove photo backgrounds, put products on pure white and make Amazon main images with the HRES API. It edits the photos you give it, from local files or image URLs, and saves the results next to them.",
   "author": {
     "name": "HRES",
     "email": "support@hresyurii.com",

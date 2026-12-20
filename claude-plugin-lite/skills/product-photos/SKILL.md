@@ -1,15 +1,17 @@
 ---
 name: product-photos
-description: Edit e-commerce product photos with the HRES API - remove a background, put a product on pure white, make an Amazon main image, or place it in a scene. Use when the user asks to remove or replace a photo background, prepare marketplace main images (Amazon, eBay, Etsy, Shopify), or process a folder of product photos.
+description: Edit e-commerce product photos with the HRES API - remove a background, put a product on pure white, or make an Amazon main image. Use when the user asks to remove a photo background, put a product on white, prepare marketplace main images (Amazon, eBay, Etsy, Shopify), or process a folder of product photos.
 ---
 
 # Product photos with the HRES API
 
 You call the HRES API with `curl`. The API key is in the `HRES_API_KEY` environment variable.
 
+This skill edits photos the user already has: it removes the background, or puts the product on pure white and frames it for a marketplace. It does not generate new images.
+
 ## Paid processing needs the user's yes
 
-Processing a photo spends credits. A request to look at, check or review a photo is not consent to paid processing. Before any call that creates a job, tell the user which operation you will run, on how many photos, and how many credits that costs (photos × credits per photo), and wait for a clear yes. Checking the balance, listing scenes and reading prices cost nothing and need no yes.
+Processing a photo spends credits. A request to look at, check or review a photo is not consent to paid processing. Before any call that creates a job, tell the user which operation you will run, on how many photos, and how many credits that costs (photos × credits per photo), and wait for a clear yes. Checking the balance and reading prices cost nothing and need no yes.
 
 ## The key
 
@@ -23,8 +25,8 @@ Processing a photo spends credits. A request to look at, check or review a photo
 | Marketplace image on pure white | `white_background` | 1 | JPEG at the photo's full size, up to 10 MP |
 | Amazon main image | `amazon_main_image` | 2 | square JPEG, at least 1600 px, the product about 85 % of the frame on pure #FFFFFF |
 | Cut-out | `remove_background` | 1 | transparent PNG, or a flat colour with `bg_color` |
-| Product in a ready-made scene | `scene` with `scene_id` (or `auto`) | 8 | 1024 px PNG |
-| Product in a scene you describe | `scene_text` with a `prompt` (3–240 characters) | 8 | 1024 px PNG |
+
+Use only these three operations.
 
 1 credit = $0.01. Only finished photos are charged; errors and failed jobs cost nothing. The first key includes 50 free test photos for background removal and white background; results made with them carry a small hresyurii.com mark. Live prices: `curl -s https://api.hresyurii.com/v2/operations`. For 10,000 photos and more the price is negotiable: support@hresyurii.com.
 
@@ -45,7 +47,7 @@ job=$(curl -s -X POST "https://api.hresyurii.com/v2/jobs?wait=50" \
 ```
 
 - For a public image URL, send `-F "image_url=https://..."` instead of the file.
-- Parameters go in `params` as JSON, for example `-F 'params={"scene_id":"auto"}'`, `-F 'params={"prompt":"on a marble table, soft daylight"}'` or `-F 'params={"format":"png","crop":true}'`.
+- Parameters go in `params` as JSON, for example `-F 'params={"format":"png","crop":true}'`.
 - The Idempotency-Key makes a repeated request return the same job instead of a second one. Without `uuidgen`, use `python3 -c 'import uuid; print(uuid.uuid4())'`.
 - Read `id` and `status` from the JSON with `jq`, or with `python3 -c 'import json,sys; j=json.load(sys.stdin); print(j["id"], j["status"])'`.
 - While `status` is `queued` or `running`, ask again with `curl -s -H "X-Api-Key: $HRES_API_KEY" "https://api.hresyurii.com/v2/jobs/$id?wait=30"` until it is `succeeded`, `failed`, `canceled` or `expired`.
@@ -57,11 +59,9 @@ curl -s -f -H "X-Api-Key: $HRES_API_KEY" -o photo-white.jpg "https://api.hresyur
 
 - On `failed`, show the user `error.title` and `error.detail`. Nothing was charged.
 
-Ready-made scene ids: `curl -s https://api.hresyurii.com/v2/scenes`.
-
 ## A folder
 
-Agree the total number of credits with the user first. Then work through the files one at a time (JPEG, PNG or WebP, up to 22 MB). Save each result next to its input with a suffix (`-white.jpg`, `-amazon.jpg`, `-cutout.png`, `-scene.png`). Never overwrite an existing file unless the user asks. At the end, report which files succeeded and which failed.
+Agree the total number of credits with the user first. Then work through the files one at a time (JPEG, PNG or WebP, up to 22 MB). Save each result next to its input with a suffix (`-white.jpg`, `-amazon.jpg`, `-cutout.png`). Never overwrite an existing file unless the user asks. At the end, report which files succeeded and which failed.
 
 ## Errors
 

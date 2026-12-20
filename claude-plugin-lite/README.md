@@ -1,8 +1,19 @@
 # HRES Product Photos — Claude plugin (directory edition)
 
-Edit product photos from Claude with the [HRES API](https://api.hresyurii.com/docs): remove backgrounds, put products on pure white, make Amazon main images, or place products in scenes. Point Claude at one photo or a whole folder, and the results are saved next to the originals.
+Edit product photos from Claude with the [HRES API](https://api.hresyurii.com/docs): remove backgrounds, put products on pure white and make Amazon main images. Point Claude at one photo or a whole folder, and the results are saved next to the originals. The plugin edits the photos you give it. It does not generate new images.
 
-This edition has no local server. Its skill tells Claude how to call the HRES API with `curl`. The edition with the HRES MCP server is in [claude-plugin](../claude-plugin).
+Website: [hresyurii.com](https://hresyurii.com/en/?utm_source=dir-claude-plugin)
+
+## Before and after
+
+Photos edited with HRES. The left photo went in, and the right one came out.
+
+| Operation | Before | After |
+|---|---|---|
+| `white_background` | ![Brown leather boots on an olive backdrop](images/white-before.webp) | ![The same boots on pure white](images/white-after.webp) |
+| `amazon_main_image` | ![Headphones on a light backdrop](images/amazon-before.webp) | ![The same headphones as a square main image on pure white](images/amazon-after.webp) |
+
+The plugin has no local server: its skill tells Claude how to call the HRES API with `curl`.
 
 ## Setup
 
@@ -25,7 +36,6 @@ Claude names the operation, the number of photos and the credits before it proce
 | `white_background` | product on pure white at full size, up to 10 MP, JPEG | 1 |
 | `amazon_main_image` | square JPEG, at least 1600 px, product about 85 % of the frame on pure #FFFFFF | 2 |
 | `remove_background` | transparent PNG, or the subject on a flat colour | 1 |
-| `scene`, `scene_text` | product in a ready-made scene or one you describe, 1024 px PNG | 8 |
 
 1 credit = $0.01, and you pay only for finished photos. For 10,000 photos and more the price is negotiable: write to support@hresyurii.com.
 
