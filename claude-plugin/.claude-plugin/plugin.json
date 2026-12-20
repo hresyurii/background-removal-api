@@ -1,0 +1,38 @@
+{
+  "name": "hres-product-photos",
+  "displayName": "HRES Product Photos",
+  "version": "1.0.0",
+  "description": "Remove photo backgrounds, put products on pure white for marketplace listings and place them in ready-made scenes with the HRES API. Works on local files and image URLs; results are saved next to your photos.",
+  "author": {
+    "name": "HRES",
+    "email": "support@hresyurii.com",
+    "url": "https://hresyurii.com/en/?utm_source=dir-claude-plugin"
+  },
+  "homepage": "https://api.hresyurii.com/docs",
+  "repository": "https://github.com/hresyurii/background-removal-api",
+  "license": "MIT",
+  "keywords": ["background removal", "remove background", "white background", "product photos", "ecommerce", "marketplace images"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://api.hresyurii.com/docs",
+  "supportUrl": "https://hresyurii.com/en/contact/?utm_source=dir-claude-plugin",
+  "privacyPolicyUrl": "https://hresyurii.com/en/privacy-policy/?utm_source=dir-claude-plugin",
+  "termsOfServiceUrl": "https://hresyurii.com/en/terms-of-service/?utm_source=dir-claude-plugin",
+  "network": {
+    "hosts": ["api.hresyurii.com", "registry.npmjs.org"]
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "HRES API key",
+      "description": "Get a key at https://api.hresyurii.com/keys. The first key includes 50 free test photos.",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Folder for results from image URLs",
+      "description": "Results for local files are saved next to the input file.",
+      "required": false
+    }
+  }
+}

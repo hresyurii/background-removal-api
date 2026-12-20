@@ -114,6 +114,7 @@ so an interrupted batch can simply be run again. `hres --help` lists everything.
 Tools: `remove_background`, `white_background`, `scene`, `list_scenes`, `account`.
 
 * **Claude Desktop:** download `hres-mcp.mcpb` from the [latest release](https://github.com/hresyurii/background-removal-api/releases/latest), open it and paste your key.
+* **Claude plugin** (the same server plus a skill for product photos, in [claude-plugin](claude-plugin/)): run `/plugin marketplace add hresyurii/background-removal-api`, then `/plugin install hres-product-photos@hres`. Claude Code asks for your key when you enable it.
 * **Claude Code:**
 
 ```bash

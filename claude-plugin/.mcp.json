@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hres": {
+      "command": "npx",
+      "args": ["-y", "hres-mcp@1.0.0"],
+      "env": {
+        "HRES_API_KEY": "${user_config.api_key}",
+        "HRES_OUTPUT_DIR": "${user_config.output_dir}"
+      }
+    }
+  }
+}

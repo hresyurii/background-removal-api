@@ -1,0 +1,14 @@
+{
+  "name": "hres",
+  "description": "HRES plugins for Claude: product photos with the HRES API",
+  "owner": {
+    "name": "HRES"
+  },
+  "plugins": [
+    {
+      "name": "hres-product-photos",
+      "source": "./claude-plugin",
+      "description": "Remove backgrounds, put products on pure white for marketplace listings and place them in scenes with the HRES API"
+    }
+  ]
+}
