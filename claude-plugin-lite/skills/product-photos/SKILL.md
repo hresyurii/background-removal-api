@@ -38,12 +38,12 @@ curl -s -H "X-Api-Key: $HRES_API_KEY" https://api.hresyurii.com/v2/account
 
 ## One photo
 
-Create the job. `?wait=50` keeps the request open until the job ends, up to 60 seconds:
+Create the job. `?wait=50` keeps the request open until the job ends, up to 60 seconds. `$photo` is the path of the photo the user named:
 
 ```bash
 job=$(curl -s -X POST "https://api.hresyurii.com/v2/jobs?wait=50" \
   -H "X-Api-Key: $HRES_API_KEY" -H "Idempotency-Key: $(uuidgen)" \
-  -F op=white_background -F "image_file=@photo.jpg")
+  -F op=white_background -F "image_file=@$photo")
 ```
 
 - For a public image URL, send `-F "image_url=https://..."` instead of the file.
@@ -51,17 +51,17 @@ job=$(curl -s -X POST "https://api.hresyurii.com/v2/jobs?wait=50" \
 - The Idempotency-Key makes a repeated request return the same job instead of a second one. Without `uuidgen`, use `python3 -c 'import uuid; print(uuid.uuid4())'`.
 - Read `id` and `status` from the JSON with `jq`, or with `python3 -c 'import json,sys; j=json.load(sys.stdin); print(j["id"], j["status"])'`.
 - While `status` is `queued` or `running`, ask again with `curl -s -H "X-Api-Key: $HRES_API_KEY" "https://api.hresyurii.com/v2/jobs/$id?wait=30"` until it is `succeeded`, `failed`, `canceled` or `expired`.
-- On `succeeded`, download the result:
+- On `succeeded`, download the result. `$result` is the input's path with `-white`, `-amazon` or `-cutout` added before the extension:
 
 ```bash
-curl -s -f -H "X-Api-Key: $HRES_API_KEY" -o photo-white.jpg "https://api.hresyurii.com/v2/jobs/$id/results/0"
+curl -s -f -H "X-Api-Key: $HRES_API_KEY" -o "$result" "https://api.hresyurii.com/v2/jobs/$id/results/0"
 ```
 
 - On `failed`, show the user `error.title` and `error.detail`. Nothing was charged.
 
 ## A folder
 
-Agree the total number of credits with the user first. Then work through the files one at a time (JPEG, PNG or WebP, up to 22 MB). Save each result next to its input with a suffix (`-white.jpg`, `-amazon.jpg`, `-cutout.png`). Never overwrite an existing file unless the user asks. At the end, report which files succeeded and which failed.
+Agree the total number of credits with the user first. Then work through the files one at a time (JPEG, PNG or WebP, up to 22 MB). Save each result next to its input, adding `-white`, `-amazon` or `-cutout` to the name. White and Amazon results are JPEG, cut-outs are PNG. Never overwrite an existing file unless the user asks. At the end, report which files succeeded and which failed.
 
 ## Errors
 

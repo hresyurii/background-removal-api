@@ -4,15 +4,6 @@ Edit product photos from Claude with the [HRES API](https://api.hresyurii.com/do
 
 Website: [hresyurii.com](https://hresyurii.com/en/?utm_source=dir-claude-plugin)
 
-## Before and after
-
-Photos edited with HRES. The left photo went in, and the right one came out.
-
-| Operation | Before | After |
-|---|---|---|
-| `white_background` | ![Brown leather boots on an olive backdrop](images/white-before.webp) | ![The same boots on pure white](images/white-after.webp) |
-| `amazon_main_image` | ![Headphones on a light backdrop](images/amazon-before.webp) | ![The same headphones as a square main image on pure white](images/amazon-after.webp) |
-
 The plugin has no local server: its skill tells Claude how to call the HRES API with `curl`.
 
 ## Setup
